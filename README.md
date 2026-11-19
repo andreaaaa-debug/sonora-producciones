@@ -47,7 +47,3 @@ Descarga: https://nodejs.org/en/download
 * Francisca Farias
 * Andrea Lopez
 * Valentina Palma
-
-**Universidad Católica del Norte**
-
-**Asignatura:** Diseño de Software
