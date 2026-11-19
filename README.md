@@ -25,10 +25,6 @@ Descarga: https://nodejs.org/en/download
 - Node.js
 - Vite
 
-## Variables de entorno
-
-Actualmente no se han definido variables de entorno para el proyecto.
-
 ## Instalación
 
 1. Clonar el repositorio.
