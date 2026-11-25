@@ -1,69 +1,134 @@
-import Image from "next/image";
+import Link from "next/link";
+import { obtenerEventos } from "../lib/api";
+import BuscadorEventos from "./events/BuscadorEventos";
 
-export default function Home() {
+const imagenesRespaldo = [
+  "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900",
+  "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900",
+  "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900",
+];
+
+function formatoFecha(fecha) {
+  return new Date(`${fecha}T12:00:00`).toLocaleDateString("es-CL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function obtenerImagen(evento, indice) {
+  const url = evento.imageUrl;
+
+  if (url && !url.includes("images.example.com")) {
+    return url;
+  }
+
+  return imagenesRespaldo[indice % imagenesRespaldo.length];
+}
+
+export default async function Home() {
+  let eventos = [];
+  let error = false;
+
+  try {
+    eventos = await obtenerEventos();
+  } catch {
+    error = true;
+  }
+
+  const eventosPublicados = eventos.filter(
+    (evento) => evento.status === "published"
+  );
+
+  const eventoDestacado = eventosPublicados.find(
+    (evento) => evento.featured
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-white text-[#111827]">
+      {/* ENCABEZADO */}
+      <header className="border-b border-gray-100">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <Link
+            href="/"
+            className="text-2xl font-black tracking-wider text-[#0066FF]"
+          >
+            SONORA
+          </Link>
+
+          <nav className="flex items-center gap-6 text-sm font-semibold">
+            <Link href="/" className="text-[#0066FF]">
+              Inicio
+            </Link>
+            <Link href="/events" className="hover:text-[#0066FF]">
+              Eventos
+            </Link>
+          </nav>
+
+          <Link
+            href="/login"
+            className="rounded-lg bg-[#0066FF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            Iniciar sesión
+          </Link>
+        </div>
+      </header>
+
+      {/* EVENTO DESTACADO */}
+      <section className="mx-auto max-w-7xl px-6 py-12">
+        {eventoDestacado ? (
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <div>
+              <p className="mb-3 font-semibold uppercase tracking-widest text-[#0066FF]">
+                Vive la experiencia
+              </p>
+
+              <h1 className="text-4xl font-black md:text-5xl">
+                {eventoDestacado.name}
+              </h1>
+
+              <div className="mt-5 space-y-2 text-gray-600">
+                <p>
+                  📍 {eventoDestacado.venue}, {eventoDestacado.city}
+                </p>
+                <p>📅 {formatoFecha(eventoDestacado.date)}</p>
+                <p>🕒 {eventoDestacado.startTime}</p>
+              </div>
+
+              <Link
+                href={`/events/${eventoDestacado.id}`}
+                className="mt-7 inline-block rounded-lg bg-[#0066FF] px-6 py-3 font-bold text-white transition hover:bg-blue-700"
+              >
+                Ver evento
+              </Link>
+            </div>
+
+            <div className="h-72 overflow-hidden rounded-2xl md:h-80">
+              <img
+                src={obtenerImagen(eventoDestacado, 0)}
+                alt={eventoDestacado.name}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        ) : (
+          <p className="rounded-xl bg-gray-50 p-5 text-gray-600">
+            {error
+              ? "No se pudieron cargar los eventos."
+              : "No hay eventos destacados disponibles."}
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        )}
+      </section>
+
+      {/* BUSCADOR Y LISTADO DE EVENTOS */}
+      <section className="mx-auto max-w-7xl px-6 pb-16">
+        <BuscadorEventos eventos={eventosPublicados} />
+      </section>
+
+      {/* PIE DE PÁGINA */}
+      <footer className="bg-[#111827] px-6 py-8 text-center text-sm text-gray-400">
+        © 2026 Sonora Producciones. Todos los derechos reservados.
+      </footer>
+    </main>
   );
 }
