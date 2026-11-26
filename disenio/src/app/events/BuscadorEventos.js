@@ -238,8 +238,8 @@ export default function BuscadorEventos({ eventos }) {
                 </h3>
 
                 <div className="mt-4 space-y-2 text-sm text-gray-600">
-                  <p>📍 {evento.venue}, {evento.city}</p>
-                  <p>📅 {formatoFecha(evento.date)}</p>
+                  <p> {evento.venue}, {evento.city}</p>
+                  <p> {formatoFecha(evento.date)}</p>
                 </div>
 
                 <Link

@@ -67,8 +67,12 @@ export default async function DetalleEvento({ params }) {
       {/* Encabezado azul oscuro */}
       <section className="bg-[#111827] text-white">
         <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <Link href="/" className="text-2xl font-bold tracking-wider">
-            SONORA
+          <Link href="/" className="flex items-center">
+            <img
+              src="/logosonora.png"
+              alt="Sonora Producciones"
+              className="h-14 w-auto object-contain"
+            />
           </Link>
 
           <nav className="flex items-center gap-6 text-sm">
@@ -105,9 +109,9 @@ export default async function DetalleEvento({ params }) {
             )}
 
             <div className="mt-8 space-y-3 text-gray-300">
-              <p>📅 {fecha}</p>
-              <p>🕒 {evento.startTime} horas</p>
-              <p>📍 {evento.venue}, {evento.city}</p>
+              <p> {fecha}</p>
+              <p> {evento.startTime} horas</p>
+              <p> {evento.venue}, {evento.city}</p>
             </div>
           </div>
 

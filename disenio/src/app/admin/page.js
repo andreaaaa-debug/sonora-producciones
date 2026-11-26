@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function AdminPage() {
   const [username, setUsername] = useState("");
@@ -49,11 +50,17 @@ export default function AdminPage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
       <section className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="text-3xl font-bold text-center text-gray-900">
-          SONORA
-        </h1>
+        <div className="flex justify-center">
+          <Link href="/" className="inline-flex items-center justify-center">
+            <img
+              src="/logosonora.png"
+              alt="Sonora Producciones"
+              className="h-16 w-auto object-contain"
+            />
+          </Link>
+        </div>
 
-        <p className="mt-2 text-center text-gray-500">
+        <p className="mt-3 text-center text-gray-500">
           Panel de administración
         </p>
 
@@ -105,12 +112,12 @@ export default function AdminPage() {
           </button>
         </form>
 
-        <a
+        <Link
           href="/"
           className="mt-6 block text-center text-sm text-gray-500 hover:text-blue-600"
         >
           Volver al sitio web
-        </a>
+        </Link>
       </section>
     </main>
   );

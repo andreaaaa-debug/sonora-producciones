@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
 
 const API_URL = "https://sonora-producciones-backend.onrender.com/api";
 
@@ -163,6 +164,21 @@ export default function EditarEvento() {
 
   return (
     <main style={estilos.fondo}>
+      <header style={estilos.header}>
+        <Link href="/" style={estilos.logoLink}>
+          <img
+            src="/logosonora.png"
+            alt="Sonora Producciones"
+            style={estilos.logo}
+          />
+        </Link>
+
+        <div>
+          <h1 style={estilos.headerTitulo}>Panel de administración</h1>
+          <p style={estilos.headerSubtitulo}>Gestión de eventos</p>
+        </div>
+      </header>
+
       <section style={estilos.contenedor}>
         <button
           type="button"
@@ -340,8 +356,35 @@ const estilos = {
   fondo: {
     minHeight: "100vh",
     background: "#f3f6fb",
-    padding: "40px 20px",
+    padding: "30px 20px 40px",
     fontFamily: "Arial, sans-serif",
+  },
+  header: {
+    maxWidth: "750px",
+    margin: "0 auto 30px",
+    display: "flex",
+    alignItems: "center",
+    gap: "22px",
+  },
+  logoLink: {
+    display: "flex",
+    alignItems: "center",
+  },
+  logo: {
+    height: "55px",
+    width: "auto",
+    objectFit: "contain",
+  },
+  headerTitulo: {
+    color: "#111827",
+    fontSize: "22px",
+    fontWeight: "bold",
+    margin: 0,
+  },
+  headerSubtitulo: {
+    color: "#64748b",
+    marginTop: "5px",
+    fontSize: "14px",
   },
   contenedor: {
     maxWidth: "750px",

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const API_URL = "https://sonora-producciones-backend.onrender.com/api";
 
@@ -126,11 +127,21 @@ export default function AdminEventos() {
   return (
     <main style={estilos.fondo}>
       <header style={estilos.header}>
-        <div>
-          <h1 style={estilos.titulo}>Panel de administración</h1>
-          <p style={estilos.subtitulo}>
-            Gestiona los eventos de Sonora Producciones.
-          </p>
+        <div style={estilos.encabezadoIzquierdo}>
+          <Link href="/" style={estilos.logoLink}>
+            <img
+              src="/logosonora.png"
+              alt="Sonora Producciones"
+              style={estilos.logo}
+            />
+          </Link>
+
+          <div>
+            <h1 style={estilos.titulo}>Panel de administración</h1>
+            <p style={estilos.subtitulo}>
+              Gestiona los eventos de Sonora Producciones.
+            </p>
+          </div>
         </div>
 
         <button onClick={cerrarSesion} style={estilos.cerrar}>
@@ -229,6 +240,20 @@ const estilos = {
     justifyContent: "space-between",
     alignItems: "center",
     gap: "20px",
+  },
+  encabezadoIzquierdo: {
+    display: "flex",
+    alignItems: "center",
+    gap: "25px",
+  },
+  logoLink: {
+    display: "flex",
+    alignItems: "center",
+  },
+  logo: {
+    height: "55px",
+    width: "auto",
+    objectFit: "contain",
   },
   titulo: {
     color: "#111827",

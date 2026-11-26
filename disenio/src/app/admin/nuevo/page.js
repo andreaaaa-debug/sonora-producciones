@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const API_URL = "https://sonora-producciones-backend.onrender.com/api";
 
@@ -134,19 +135,31 @@ export default function NuevoEventoPage() {
   return (
     <main className="min-h-screen bg-gray-100">
       <header className="bg-[#111827] px-6 py-5 text-white">
-        <div className="mx-auto max-w-5xl">
-          <h1 className="text-2xl font-bold">SONORA</h1>
-          <p className="text-sm text-gray-300">Panel de administración</p>
+        <div className="mx-auto flex max-w-5xl items-center gap-6">
+          <Link href="/" className="flex items-center">
+            <img
+              src="/logosonora.png"
+              alt="Sonora Producciones"
+              className="h-14 w-auto object-contain"
+            />
+          </Link>
+
+          <div>
+            <h1 className="text-2xl font-bold">Panel de administración</h1>
+            <p className="text-sm text-gray-300">
+              Gestión de eventos
+            </p>
+          </div>
         </div>
       </header>
 
       <section className="mx-auto max-w-5xl px-6 py-10">
-        <a
+        <Link
           href="/admin/eventos"
           className="text-sm font-semibold text-blue-600 hover:underline"
         >
           ← Volver a eventos
-        </a>
+        </Link>
 
         <div className="mt-6 rounded-2xl bg-white p-6 shadow-sm md:p-8">
           <h2 className="text-2xl font-bold text-gray-900">
@@ -379,12 +392,12 @@ export default function NuevoEventoPage() {
             )}
 
             <div className="flex flex-wrap justify-end gap-3 border-t border-gray-200 pt-6">
-              <a
+              <Link
                 href="/admin/eventos"
                 className="rounded-lg border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50"
               >
                 Cancelar
-              </a>
+              </Link>
 
               <button
                 type="submit"

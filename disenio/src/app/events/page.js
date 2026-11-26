@@ -44,8 +44,12 @@ export default async function EventosPage() {
       {/* ENCABEZADO */}
       <header className="border-b border-gray-100">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link href="/" className="text-2xl font-black tracking-wider text-[#0066FF]">
-            SONORA
+          <Link href="/" className="flex items-center">
+            <img
+              src="/logosonora.png"
+              alt="Sonora Producciones"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           <nav className="flex items-center gap-6 text-sm font-semibold">
@@ -123,15 +127,11 @@ export default async function EventosPage() {
                     </h2>
 
                     <div className="mt-4 space-y-2 text-sm text-gray-600">
-                      <p>📍 {evento.venue}, {evento.city}</p>
-                      <p>📅 {formatoFecha(evento.date)}</p>
-                      <p>🕒 {evento.startTime}</p>
+                      <p> {evento.venue}, {evento.city}</p>
+                      <p> {formatoFecha(evento.date)}</p>
+                      <p> {evento.startTime}</p>
 
-                      {evento.minPrice != null && (
-                        <p>
-                          Desde ${evento.minPrice.toLocaleString("es-CL")}
-                        </p>
-                      )}
+                    
                     </div>
 
                     <Link

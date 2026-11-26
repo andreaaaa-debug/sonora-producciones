@@ -49,11 +49,12 @@ export default async function Home() {
       {/* ENCABEZADO */}
       <header className="border-b border-gray-100">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="text-2xl font-black tracking-wider text-[#0066FF]"
-          >
-            SONORA
+          <Link href="/" className="flex items-center">
+            <img
+              src="/logosonora.png"
+              alt="Sonora Producciones"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           <nav className="flex items-center gap-6 text-sm font-semibold">
@@ -65,12 +66,21 @@ export default async function Home() {
             </Link>
           </nav>
 
-          <Link
-            href="/login"
-            className="rounded-lg bg-[#0066FF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-          >
-            Iniciar sesión
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/registro"
+              className="rounded-lg border border-[#0066FF] px-4 py-2.5 text-sm font-semibold text-[#0066FF] transition hover:bg-blue-50"
+            >
+              Registrarse
+            </Link>
+
+            <Link
+              href="/login"
+              className="rounded-lg bg-[#0066FF] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+            >
+              Iniciar sesión
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -89,10 +99,10 @@ export default async function Home() {
 
               <div className="mt-5 space-y-2 text-gray-600">
                 <p>
-                  📍 {eventoDestacado.venue}, {eventoDestacado.city}
+                   {eventoDestacado.venue}, {eventoDestacado.city}
                 </p>
-                <p>📅 {formatoFecha(eventoDestacado.date)}</p>
-                <p>🕒 {eventoDestacado.startTime}</p>
+                <p> {formatoFecha(eventoDestacado.date)}</p>
+                <p> {eventoDestacado.startTime}</p>
               </div>
 
               <Link
