@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/*
+  Sistema de diseño Sonora Producciones.
+  Paleta cerrada: solo estos cuatro colores. Los tonos intermedios se
+  obtienen con opacidad (text-ink/60, bg-white/10) o color-mix, nunca con
+  otros colores.
+*/
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #111827;
+  --color-azul: #0066ff;
+  --color-rosa: #f43f8e;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-eq: eq 0.85s ease-in-out infinite alternate;
+  --animate-progress: progress 7s linear forwards;
+  --animate-hint: hint 0.5s ease 6s both;
+  --animate-pulse-soft: pulse-soft 1.4s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes eq {
+    from {
+      transform: scaleY(0.4);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes hint {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-rosa);
+  }
+  ::selection {
+    background: var(--color-rosa);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    font-size: 0.925rem;
+  }
+  .btn-lg {
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: 1.05rem;
+  }
+  .btn-azul {
+    background: var(--color-azul);
+    color: var(--color-white);
+  }
+  .btn-azul:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-azul) 80%, var(--color-ink));
+  }
+  .btn-rosa {
+    background: var(--color-rosa);
+    color: var(--color-ink);
+  }
+  .btn-rosa:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-rosa) 82%, var(--color-white));
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .btn-ink:hover:not(:disabled) {
+    background: var(--color-azul);
+  }
+  .btn-outline {
+    background: transparent;
+    border-color: currentColor;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .btn-ghost {
+    background: transparent;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 2.9rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+    border-radius: 0.75rem;
+    background: var(--color-white);
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .input::placeholder {
+    color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  }
+  .input:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-azul);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-azul) 22%, transparent);
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-rosa);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-rosa) 22%, transparent);
+  }
+  textarea.input {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .card-lift {
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+}
+
+/* Movimiento reducido: sin carrusel automático ni animaciones decorativas. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-eq,
+  .animate-pulse-soft,
+  .hero-progress {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  backdrop-filter: blur(3px);
+}
