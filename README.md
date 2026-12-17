@@ -26,7 +26,7 @@ Descarga: https://nodejs.org/en/download
 - HTML
 - CSS
 - Node.js
-- Vite
+- Next.js 
 
 ## Cómo ejecutarlo
 
@@ -64,10 +64,6 @@ src/components/        componentes reutilizables (ui, Modal, ConfirmDialog, tarj
 src/lib/               acceso a la API (api.js, events.js, promotions.js, shifts.js), sesión y utilidades
 docs/                  matriz de requisitos y registro de pruebas
 ```
-
-## Tecnologías
-
-Next.js 16 (App Router), React 19, Tailwind CSS 4, `@fontsource/bebas-neue` y `@fontsource/barlow`, ESLint.
 
 ## Variables de entorno
 
